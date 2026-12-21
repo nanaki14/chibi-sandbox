@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { VerticalText } from "./components/VerticalText.tsx";
 import { CATEGORY_LABELS, TRIVIA, createDeck, type Trivia } from "./data/trivia.ts";
 import { useSpeaker } from "./speech/useSpeaker.ts";
@@ -24,6 +24,24 @@ export function App() {
 
   const text = current?.text ?? GREETING;
   const speaking = status === "speaking";
+
+  // The bubble's width follows the number of vertical columns. Browsers size a vertical-rl box inside a
+  // horizontal one differently (Safari leaves it too narrow and the columns spill out to the left), so the
+  // columns are measured after layout and the width set from them. Hidden characters are laid out too, so
+  // one measurement per text covers the whole reveal.
+  const textRef = useRef<HTMLParagraphElement>(null);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const element = textRef.current;
+      // Nothing to measure before the text is laid out.
+      if (!element || text.length === 0) return;
+      element.style.width = "";
+      if (element.scrollWidth > element.clientWidth + 1) element.style.width = `${element.scrollWidth}px`;
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [text]);
 
   const reveal = useCallback((length: number, seconds: number) => {
     if (revealFrame.current !== undefined) cancelAnimationFrame(revealFrame.current);
@@ -98,7 +116,7 @@ export function App() {
           <div {...stylex.props(styles.bubbleWrap)}>
             <div {...stylex.props(styles.bubble)} aria-live="polite">
               {current && <span {...stylex.props(styles.tag)}>{CATEGORY_LABELS[current.category]}</span>}
-              <p {...stylex.props(styles.bubbleText)} aria-label={text}>
+              <p ref={textRef} {...stylex.props(styles.bubbleText)} aria-label={text}>
                 <VerticalText text={text} revealed={revealed} />
               </p>
             </div>
@@ -210,6 +228,7 @@ const styles = stylex.create({
     top: { default: "4%", [MOBILE]: "max(12px, env(safe-area-inset-top))" },
     right: { default: "76%", [MOBILE]: "auto" },
     left: { default: "auto", [MOBILE]: 12 },
+    maxWidth: "calc(100vw - 24px)",
     zIndex: 1,
   },
   bubble: {
@@ -235,7 +254,8 @@ const styles = stylex.create({
     textOrientation: "mixed",
     // Fixed height; the width follows the text. The bubble is anchored to the character on its right,
     // so a wider bubble grows to the left and nothing else moves.
-    height: { default: "min(40dvh, 300px)", [MOBILE]: "min(36dvh, 280px)" },
+    // Taller on phones so a short screen does not need many columns, which would cover the character.
+    height: { default: "min(40dvh, 300px)", [MOBILE]: "min(50dvh, 300px)" },
     fontSize: { default: 18, [MOBILE]: 15 },
     fontWeight: 700,
     lineHeight: 1.7,
@@ -243,6 +263,7 @@ const styles = stylex.create({
   },
   tag: {
     position: "absolute",
+    whiteSpace: "nowrap",
     top: -18,
     right: 20,
     paddingBlock: 4,
