@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "text": "ねえ知ってた？ウォンバットのフンって、サイコロみたいに四角いの。しかもその仕組みを調べた研究、イグノーベル賞とってるんだよね。ウケる。",
+    "category": "animal",
+    "source": "https://www.utas.edu.au/news/2019/9/16/923-kudos-for-cracking-cubed-poo-code"
+  },
+  {
+    "id": 2,
+    "text": "ラッコってさ、寝てる間に流されないように、海藻を体に巻いたり、仲間と手つないだりすることがあるらしいよ。いや、かわいすぎでしょ。",
+    "category": "animal",
+    "source": "https://discovermagazine.com/planet-earth/sea-otters-hold-hands-while-sleeping-and-they-even-cuddle"
+  },
+  {
+    "id": 3,
+    "text": "ちょっと聞いて。コアラの指紋って人間のとそっくりで、顕微鏡で見比べても見分けにくいくらいなんだって。マジで意味わかんない。",
+    "category": "animal",
+    "source": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints"
+  },
+  {
+    "id": 4,
+    "text": "タコって心臓が3つあるの、知ってた？しかも血は銅を含む成分で酸素を運ぶから、青いの。なんか宇宙人っぽくない？",
+    "category": "animal",
+    "source": "https://www.smithsonianmag.com/science-nature/ten-curious-facts-about-octopuses-7625828/"
+  },
+  {
+    "id": 5,
+    "text": "フラミンゴのピンクって、エサの小さいエビとかに入ってるカロテノイドっていう色素の色なんだよね。生まれたてのヒナは灰色。食べ物で色変わるの、ウケる。",
+    "category": "animal",
+    "source": "https://www.livescience.com/32968-why-are-flamingos-pink.html"
+  },
+  {
+    "id": 6,
+    "text": "キリンの首の骨って、実は人間と同じ7個なの。1個1個がめっちゃデカいだけ。そこは数増やさないんだ、って感じ。",
+    "category": "animal",
+    "source": "https://www.sciencenews.org/blog/wild-things/how-giraffe-got-its-long-neck"
+  },
+  {
+    "id": 7,
+    "text": "ホッキョクグマの毛って、実は透明で中が空洞らしいよ。で、その下の皮膚は真っ黒。全然白くないじゃん、ってなるよね。",
+    "category": "animal",
+    "source": "https://oceanconservancy.org/blog/2020/02/20/polar-bears-white-fur/"
+  },
+  {
+    "id": 8,
+    "text": "ネコってさ、甘い味を感じる遺伝子が壊れてて、甘さがほぼわかんないんだって。ケーキあげても感動ゼロってこと。切ない。",
+    "category": "animal",
+    "source": "https://www.scientificamerican.com/article/strange-but-true-cats-cannot-taste-sweets/"
+  },
+  {
+    "id": 9,
+    "text": "ダチョウの目玉、直径5センチメートルくらいあるの。で、脳はクルミくらいしかなくて、目の方が大きいんだよね。目が主役すぎ。",
+    "category": "animal",
+    "source": "https://www.guinnessworldrecords.com/world-records/516760-largest-eyes-for-a-land-animal"
+  },
+  {
+    "id": 10,
+    "text": "これ地味に衝撃なんだけど、ラクダのこぶの中身って水じゃなくて脂肪なの。食べ物が足りないと、しぼんで横に垂れてくるらしいよ。",
+    "category": "animal",
+    "source": "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/"
+  },
+  {
+    "id": 11,
+    "text": "ねえ聞いて。ニシローランドゴリラの学名って、ゴリラ、ゴリラ、ゴリラなの。同じ言葉が3回。名前つけた人、ゴリラ推しすぎじゃない？",
+    "category": "animal",
+    "source": "https://species.wikimedia.org/wiki/Gorilla_gorilla_gorilla"
+  },
+  {
+    "id": 12,
+    "text": "カエルってエサを飲み込むとき、目玉を口の中に引っ込めて、のどの奥に押し込む手伝いさせてるんだよ。目、働きすぎじゃない？",
+    "category": "animal",
+    "source": "https://www.mentalfloss.com/article/61893/frogs-eat-their-eyes-literally"
+  },
+  {
+    "id": 13,
+    "text": "ハリセンボンってさ、名前は千本なのに、とげは実際だいたい350本くらいしかないの。名前、盛りすぎでしょ。",
+    "category": "animal",
+    "source": "https://churaumi.okinawa/en/fishbook/00000077"
+  },
+  {
+    "id": 14,
+    "text": "毎月22日ってショートケーキの日なの、知ってた？カレンダーだと22日の真上にいつも15日、つまりイチゴが乗ってるからなんだって。考えた人、天才。",
+    "category": "food",
+    "source": "https://news.nissyoku.co.jp/today/638542"
+  },
+  {
+    "id": 15,
+    "text": "ドリアってイタリア料理っぽいじゃん？でも実は、横浜のホテルニューグランドの初代料理長が考えた、日本生まれの料理なんだよね。普通にだまされてた。",
+    "category": "food",
+    "source": "https://www.welcome.city.yokohama.jp/topics/tp_detail.php?tpid=T03728"
+  },
+  {
+    "id": 16,
+    "text": "イチゴの表面のつぶつぶ、あれ1個1個が本当の果実らしいよ。赤くて甘いとこは、花の付け根がふくらんだ部分。じゃあ私たち何食べてんの？",
+    "category": "food",
+    "source": "https://www.livescience.com/planet-earth/plants/why-do-strawberries-have-seeds-on-the-outside"
+  },
+  {
+    "id": 17,
+    "text": "バナナって木じゃなくて、でっかい草の仲間なの。幹っぽいとこは、葉っぱの付け根が何枚も重なってできてるんだって。あの見た目でそれはずるくない？",
+    "category": "food",
+    "source": "https://www.encyclopedia.com/plants-and-animals/plants/plants/bananas"
+  },
+  {
+    "id": 18,
+    "text": "落花生ってさ、花が落ちたあとに付け根が伸びて、地面に潜って土の中で実をつけるんだよね。だから落花生。名前そのまんまじゃん。",
+    "category": "food",
+    "source": "https://www.pref.chiba.lg.jp/ryuhan/pbmgm/zukan/kome/rakkase.html"
+  },
+  {
+    "id": 19,
+    "text": "カップヌードルのなぞ肉、正式な名前はダイスミンチなんだって。正体は豚肉と大豆と野菜を混ぜたもの。なぞ、普通に解けちゃった。",
+    "category": "food",
+    "source": "https://www.daily.co.jp/society/life/2017/09/18/0010565796.shtml"
+  },
+  {
+    "id": 20,
+    "text": "どうでもいい話していい？ポッキーって名前、食べるときのポッキンって音からついたの。まんますぎて逆に好き。",
+    "category": "food",
+    "source": "https://www.glico.com/jp/customer/qa/2785/"
+  },
+  {
+    "id": 21,
+    "text": "カシューナッツって、カシューアップルっていう果物みたいな部分の下に、1個だけぶら下がってできるらしいよ。見た目がシュールすぎる。",
+    "category": "food",
+    "source": "https://www.alimentarium.org/en/knowledge/cashew-nuts"
+  },
+  {
+    "id": 22,
+    "text": "メロンとかスイカとかイチゴって、農林水産省の分け方だと果物じゃなくて、果実的野菜っていう野菜の仲間なんだけど。いや、果物でよくない？",
+    "category": "food",
+    "source": "https://www.maff.go.jp/j/heya/sodan/1205/05a.html"
+  },
+  {
+    "id": 23,
+    "text": "カニカマってさ、石川県の会社が人工のクラゲを作ろうとして失敗したのがきっかけで生まれたらしいよ。失敗からのカニ、ウケる。",
+    "category": "food",
+    "source": "https://bunshun.jp/articles/-/86539"
+  },
+  {
+    "id": 24,
+    "text": "日本で初めてバウムクーヘンが売られたのって、1919年に広島であった、ドイツ人捕虜の作品展なの。始まり、意外すぎない？",
+    "category": "food",
+    "source": "https://www.city.hiroshima.lg.jp/shisei/kouhou/1004010/1033044/1033046/1035775.html"
+  },
+  {
+    "id": 25,
+    "text": "ホワイトチョコってね、チョコの茶色のもとになるカカオの固形分が入ってなくて、カカオの油分だけ使ってるの。だから白いんだって。",
+    "category": "food",
+    "source": "https://www.law.cornell.edu/cfr/text/21/163.124"
+  },
+  {
+    "id": 26,
+    "text": "ねえ知ってた？クレオパトラが生きてた時代って、ピラミッドができた時代より、人類が月に行った時代の方が近いの。時間の感覚バグる。",
+    "category": "history",
+    "source": "https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html"
+  },
+  {
+    "id": 27,
+    "text": "イギリスのオックスフォードって、アステカの都テノチティトランができる200年以上前から、もう授業やってたらしいよ。歴史の順番、わかんなくなるんだけど。",
+    "category": "history",
+    "source": "https://www.smithsonianmag.com/smart-news/oxford-university-is-older-than-the-aztecs-1529607/"
+  },
+  {
+    "id": 28,
+    "text": "任天堂って、1889年に京都で花札を作るお店として始まった会社なんだよね。ゲームの前は花札。渋すぎでしょ。",
+    "category": "history",
+    "source": "https://www.nintendo.co.jp/corporate/history/index.html"
+  },
+  {
+    "id": 29,
+    "text": "1947年に、アメリカの計算機の中で本物のガが挟まってるのが見つかったの。そのガ、記録ノートにテープで貼られて、今も残ってるんだって。",
+    "category": "history",
+    "source": "https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+  },
+  {
+    "id": 30,
+    "text": "自由の女神って、できたばっかりのころは10円玉みたいな茶色だったらしいよ。今の緑は、銅が長い時間でさびた色。さびてあの色なの、逆にすごい。",
+    "category": "history",
+    "source": "https://www.nps.gov/stli/faqs.htm"
+  },
+  {
+    "id": 31,
+    "text": "ロンドンのビッグベンって、実は時計塔じゃなくて、中にある大きい鐘のあだ名なの。塔の正式な名前はエリザベスタワー。ずっと勘違いしてた。",
+    "category": "history",
+    "source": "https://en.wikipedia.org/wiki/Big_Ben"
+  },
+  {
+    "id": 32,
+    "text": "バイキングがつのつきのかぶとをかぶってた証拠って、見つかってないんだって。あのイメージ、1876年のオペラの衣装から広まったんだよね。",
+    "category": "history",
+    "source": "https://en.wikipedia.org/wiki/Horned_helmet"
+  },
+  {
+    "id": 33,
+    "text": "記録に残ってる世界最古の自販機って、2千年くらい前に考えられた、硬貨を入れると神殿の聖なる水が出てくる装置なの。昔の人、商売上手じゃん。",
+    "category": "history",
+    "source": "https://en.wikipedia.org/wiki/Hero_of_Alexandria"
+  },
+  {
+    "id": 34,
+    "text": "1912年のオリンピックのマラソンを途中棄権した、かなくりしそうさん。半世紀以上たって招かれてゴールして、記録は54年8か月あまり。気長すぎる。",
+    "category": "history",
+    "source": "https://www.guinnessworldrecords.com/news/2019/8/longest-marathon-in-history-the-athlete-that-took-more-than-half-a-century"
+  },
+  {
+    "id": 35,
+    "text": "江戸幕府の最後の将軍、徳川よしのぶって、引退したあと静岡で写真とか自転車にハマってたらしいよ。完全に趣味の人じゃん。",
+    "category": "history",
+    "source": "https://www.nippon.com/ja/japan-topics/b06914/"
+  },
+  {
+    "id": 36,
+    "text": "スペインの人たちが来る前の中南米では、カカオ豆が普通にお金として使われてたんだって。チョコの原料でお会計、ちょっと憧れる。",
+    "category": "history",
+    "source": "https://en.wikipedia.org/wiki/Cocoa_bean"
+  },
+  {
+    "id": 37,
+    "text": "すごい業績のことを金字塔っていうじゃん？あれ、もともと金の字の形をした塔、つまりピラミッドのことなの。たしかに形そっくり。",
+    "category": "language",
+    "source": "https://kotobank.jp/word/金字塔"
+  },
+  {
+    "id": 38,
+    "text": "雨がっぱのカッパって、マントとか、がいとうって意味のポルトガル語、カパから来てるんだって。妖怪の河童とは関係ないの。ちょっと残念。",
+    "category": "language",
+    "source": "https://en.wiktionary.org/wiki/合羽"
+  },
+  {
+    "id": 39,
+    "text": "イクラってロシア語なの、知ってた？しかもロシア語だと、サケの卵だけじゃなくて魚の卵ぜんぶをイクラって呼ぶらしいよ。じゃあタラコもイクラじゃん。",
+    "category": "language",
+    "source": "https://en.wiktionary.org/wiki/イクラ"
+  },
+  {
+    "id": 40,
+    "text": "ランドセルって、背負いかばんって意味のオランダ語、ランセルがなまった言葉っていわれてるの。もとは兵隊さんが背負う袋。小学生、ミリタリーだったんだ。",
+    "category": "language",
+    "source": "https://kotobank.jp/word/らんどせる-3174890"
+  },
+  {
+    "id": 41,
+    "text": "ポン酢のポンって、かんきつの果汁を使った飲み物を指すオランダ語、ポンスから来てるんだよね。酢の字は後からくっつけたらしいよ。",
+    "category": "language",
+    "source": "https://en.wikipedia.org/wiki/Ponzu"
+  },
+  {
+    "id": 42,
+    "text": "大丈夫ってさ、もともとは立派な男の人、ますらおって意味の言葉だったの。今じゃ平気かどうか聞くときにしか使わないのにね。",
+    "category": "language",
+    "source": "https://kotobank.jp/word/大丈夫"
+  },
+  {
+    "id": 43,
+    "text": "挨拶って、もとは禅寺のお坊さんが問答をしかけて、弟子の悟りの深さを試すことだったんだって。おはようで試されてたら、しんどくない？",
+    "category": "language",
+    "source": "https://kotobank.jp/word/挨拶"
+  },
+  {
+    "id": 44,
+    "text": "アルバイトって、ドイツ語で労働とか仕事って意味なんだよ。ふくぎょうみたいな意味は、もともと入ってないの。ガチの労働じゃん。",
+    "category": "language",
+    "source": "https://en.wiktionary.org/wiki/アルバイト"
+  },
+  {
+    "id": 45,
+    "text": "ありがとうの元になったありがたしって、もともと存在するのが難しい、めったにないって意味らしいよ。つまりありがとうって、レアってことね。",
+    "category": "language",
+    "source": "https://japanknowledge.com/articles/blognihongo/entry.html?entryid=71"
+  },
+  {
+    "id": 46,
+    "text": "さようならってさ、それならばって意味のさようならばが短くなって、別れのあいさつになったの。それじゃあね、とほぼ同じじゃん。",
+    "category": "language",
+    "source": "https://japanknowledge.com/articles/blognihongo/entry.html?entryid=261"
+  },
+  {
+    "id": 47,
+    "text": "ノルマってロシア語から来てて、戦後にシベリアから引き揚げてきた人たちが日本に広めた言葉なんだって。軽く使ってたけど、意外と重い歴史あるじゃん。",
+    "category": "language",
+    "source": "https://kotobank.jp/word/%E3%81%AE%E3%82%8B%E3%81%BE-1576295"
+  },
+  {
+    "id": 48,
+    "text": "舌の場所ごとに感じる味が決まってる、っていう味覚地図、あれ間違いらしいよ。実際は舌のどこでも全部の味を感じられるの。学校で習ったやつ！",
+    "category": "body",
+    "source": "https://www.smithsonianmag.com/science-nature/neat-and-tidy-map-tastes-tongue-you-learned-school-all-wrong-180963407/"
+  },
+  {
+    "id": 49,
+    "text": "生まれたての赤ちゃんの骨って300個近くあって、成長するとくっついて、大人になると206個くらいに減るんだって。骨、合体してたんだ。",
+    "category": "body",
+    "source": "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have"
+  },
+  {
+    "id": 50,
+    "text": "人の体で一番小さい骨って、耳の奥のアブミ骨なの。長さたった3ミリメートルくらい。落としたら絶対見つからないやつ。",
+    "category": "body",
+    "source": "https://www.livescience.com/longest-bone-shortest-bone"
+  },
+  {
+    "id": 51,
+    "text": "手の爪って、足の爪の2倍以上の速さで伸びてるんだよね。手の爪は1か月で3.5ミリメートルくらい。だから手の方ばっか切ってるのか。",
+    "category": "body",
+    "source": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112380"
+  },
+  {
+    "id": 52,
+    "text": "自分で自分をくすぐってもくすぐったくないのって、脳が自分の動きから感覚を先に予測して、反応を弱めてるかららしいよ。脳、空気読みすぎ。",
+    "category": "body",
+    "source": "https://www.ucl.ac.uk/news/headlines/2016/sep/why-cant-i-tickle-myself"
+  },
+  {
+    "id": 53,
+    "text": "これマジなんだけど、同じ遺伝子を持ってる一卵性の双子でも、指紋はまったく同じにはならないの。そこは個性出すんだ。",
+    "category": "body",
+    "source": "https://medlineplus.gov/genetics/understanding/traits/fingerprints/"
+  },
+  {
+    "id": 54,
+    "text": "人の鼻ってさ、左右の穴が数時間ごとに交代でちょっと詰まり気味になってて、だいたい片方ずつで息してるんだって。今どっちか確かめたくなるでしょ。",
+    "category": "body",
+    "source": "https://en.wikipedia.org/wiki/Nasal_cycle"
+  },
+  {
+    "id": 55,
+    "text": "人の身長って朝が一番高いの。一日中立ったり座ったりしてると背骨の間が縮んで、夜には1センチメートルくらい低くなるんだって。測るなら朝ね。",
+    "category": "body",
+    "source": "https://www.nzherald.co.nz/nz/ithe-big-questioni-people-are-taller-in-the-morning/Z6M4RQSTPCJH6RRTA5XPP4AVI4"
+  },
+  {
+    "id": 56,
+    "text": "はい、どうでもいい話ね。人の体で一番硬いのって、骨じゃなくて、歯の表面のエナメル質なんだよ。歯、最強。",
+    "category": "body",
+    "source": "https://my.clevelandclinic.org/health/body/24798-tooth-enamel"
+  },
+  {
+    "id": 57,
+    "text": "アメリカの研究で60人のおへそを調べたら、全部で2千種類以上の細菌が見つかって、その多くは名前もない種類だったらしいよ。おへそ、秘境すぎ。",
+    "category": "body",
+    "source": "https://news.ncsu.edu/2012/11/wms-belly-button-biodiversity/"
+  },
+  {
+    "id": 58,
+    "text": "人間の体って、だいたい37兆個の細胞でできてるっていう計算があるの。それ計算した人の根気、ヤバくない？",
+    "category": "body",
+    "source": "https://www.nationalgeographic.com/science/article/how-many-cells-are-in-your-body"
+  },
+  {
+    "id": 59,
+    "text": "生まれたての赤ちゃんの膝のお皿って、まだやわらかい軟骨でできてるんだって。硬い骨になるのは何年もあと。膝のお皿、遅咲きなんだけど。",
+    "category": "body",
+    "source": "https://health.howstuffworks.com/human-body/systems/musculoskeletal/babies-kneecaps.htm"
+  },
+  {
+    "id": 60,
+    "text": "きんせいってさ、1回自転するのに地球の日数で243日もかかって、太陽の周りを1周する225日より長いの。のんびりしすぎでしょ。",
+    "category": "space",
+    "source": "https://spaceplace.nasa.gov/all-about-venus/"
+  },
+  {
+    "id": 61,
+    "text": "土星って平均の密度が水より小さいから、入れるくらい大きいお風呂があったら、ぷかぷか浮く計算なんだって。お風呂に浮かぶおもちゃじゃん。",
+    "category": "space",
+    "source": "https://starchild.gsfc.nasa.gov/docs/StarChild/teachers/densities.html"
+  },
+  {
+    "id": 62,
+    "text": "月って毎年3.8センチメートルくらいずつ、地球から離れていってるの。アポロが月に置いた反射鏡で測ってるらしいよ。ちょっと寂しくない？",
+    "category": "space",
+    "source": "https://eclipse.gsfc.nasa.gov/help/ApolloLaser.html"
+  },
+  {
+    "id": 63,
+    "text": "海王星って1846年に見つかってから、2011年にやっと太陽の周りを初めて1周したんだよね。1周に160年以上かかるの、気が長すぎ。",
+    "category": "space",
+    "source": "https://www.nationalgeographic.com/adventure/article/110712-neptune-anniversary-one-year-discovered-space-science"
+  },
+  {
+    "id": 64,
+    "text": "冥王星って1930年に見つかってから、まだ一度も太陽の周りを1周してないんだって。1周するのは2178年ごろ。たぶん誰も見届けられないやつ。",
+    "category": "space",
+    "source": "https://www.livescience.com/33390-pluto-first-complete-orbit.html"
+  },
+  {
+    "id": 65,
+    "text": "宇宙飛行士って、無重力だと背骨の間が広がるから、宇宙にいる間は身長が最大で3パーセントくらい伸びるらしいよ。地球に帰ると戻っちゃうけど。",
+    "category": "space",
+    "source": "https://www.space.com/19116-astronauts-taller-space-spines.html"
+  },
+  {
+    "id": 66,
+    "text": "火星ってさ、赤い星って呼ばれてるのに、夕焼けは青っぽく見えるの。空気中の細かいちりのせいなんだって。地球と逆なんだけど。",
+    "category": "space",
+    "source": "https://svs.gsfc.nasa.gov/11875"
+  },
+  {
+    "id": 67,
+    "text": "中性子星っていう星の物質、めちゃくちゃ重くて、角砂糖1個分の大きさで10億トンくらいあるらしいよ。もう重さの単位がおかしい。",
+    "category": "space",
+    "source": "https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html"
+  },
+  {
+    "id": 68,
+    "text": "1977年に打ち上げた探査機ボイジャーには、宇宙人に聞かせる音楽として、日本の尺八の曲が入ったレコードが積まれてるの。宇宙で尺八、渋すぎ。",
+    "category": "space",
+    "source": "https://science.nasa.gov/mission/voyager/golden-record-contents/sounds/"
+  },
+  {
+    "id": 69,
+    "text": "船外活動から戻った宇宙飛行士いわく、宇宙服には焼いたステーキとか熱した金属みたいなにおいがつくんだって。宇宙、まさかの焼肉のにおい。",
+    "category": "space",
+    "source": "https://www.space.com/16688-what-does-space-smell-like.html"
+  },
+  {
+    "id": 70,
+    "text": "国際宇宙ステーションって90分くらいで地球を1周するから、乗ってる人は24時間で16回も日の出を見るの。朝、来すぎじゃない？",
+    "category": "space",
+    "source": "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/"
+  },
+  {
+    "id": 71,
+    "text": "日本の法律だと、人は誕生日の前の日が終わる瞬間に、年をひとつとることになってるの。誕生日当日じゃないの、地味に衝撃なんだけど。",
+    "category": "law",
+    "source": "https://eco.mtk.nao.ac.jp/koyomi/wiki/CDD7C1C72F1C7AFA4C8A4CFA1A92FC7AFCEF0.html"
+  },
+  {
+    "id": 72,
+    "text": "4月1日生まれの人って、法律上は3月31日に年をとった扱いだから、4月2日以降に生まれた人より1つ上の学年になるんだって。だから早生まれなの。",
+    "category": "law",
+    "source": "https://www.kobe-np.co.jp/rentoku/omoshiro/202204/sp/0015182979.shtml?pg=amp"
+  },
+  {
+    "id": 73,
+    "text": "日本だと硬貨をわざと傷つけたり溶かしたりすると法律違反なんだけど、その法律の対象にお札は入ってないの。いや、お札も大事にしよ？",
+    "category": "law",
+    "source": "https://www.japaneselawtranslation.go.jp/ja/laws/view/305"
+  },
+  {
+    "id": 74,
+    "text": "車で水たまりの泥水をはねて歩行者にかけると、道路交通法の泥はね運転違反になって、反則金の対象らしいよ。あれ、ちゃんと違反なんだ。",
+    "category": "law",
+    "source": "https://jafmate.jp/safety/traffic_rules_quiz_20260610.html"
+  },
+  {
+    "id": 75,
+    "text": "スイスだと、モルモットみたいな群れで暮らす動物を1匹だけで飼うのは、動物保護の決まりでダメなんだって。ぼっち禁止、優しい世界。",
+    "category": "law",
+    "source": "https://www.swissinfo.ch/eng/culture/loo-flushing--explosives---gold_fact-check--lonely-guinea-pigs-and-other-quirky-swiss-rumours/45067078"
+  },
+  {
+    "id": 76,
+    "text": "シンガポールって1992年からガムの販売が禁止されてて、今でも買えるのは薬局とかで扱う健康用のガムだけなの。ガム1個で大ごと。",
+    "category": "law",
+    "source": "https://en.wikipedia.org/wiki/Chewing_gum_sales_ban_in_Singapore"
+  },
+  {
+    "id": 77,
+    "text": "1893年にアメリカの最高裁が、輸入の税金をめぐる裁判で、トマトは果物じゃなくて野菜だって判決を出したらしいよ。それ裁判所で決めることなの？",
+    "category": "law",
+    "source": "https://www.smithsonianmag.com/smart-news/even-supreme-court-maintains-tomato-vegetable-180963133/"
+  },
+  {
+    "id": 78,
+    "text": "フィンランドってスピード違反の罰金が収入で決まるから、お金持ちの社長さんが12万ユーロ以上の罰金を払ったこともあるの。ヤバ、絶対スピード出さないわ。",
+    "category": "law",
+    "source": "https://www.yahoo.com/news/finnish-businessman-handed-121-000-125636215.html"
+  },
+  {
+    "id": 79,
+    "text": "南極って、環境を守る取り決めで犬を連れ込むのが禁止されて、1994年までにそり犬はみんな南極から引き上げたんだよね。ちょっと寂しいね。",
+    "category": "law",
+    "source": "https://www.antarctica.gov.au/about-antarctica/law-and-treaty/the-madrid-protocol/"
+  },
+  {
+    "id": 80,
+    "text": "信号の進めの色って、見た目はどう見ても緑なのに、法令でもちゃんと青色って書かれてるんだって。国が青って言うなら青なのよ。",
+    "category": "law",
+    "source": "https://kuruma-news.jp/post/516219"
+  },
+  {
+    "id": 81,
+    "text": "富士山の8合目から上の部分って、ほとんどがふもとの富士山本宮せんげん大社のけいだい、つまり神社の敷地って扱いなの。日本一の山が神社のお庭って、ウケる。",
+    "category": "japan",
+    "source": "https://online.bunka.go.jp/special_content/component/110"
+  },
+  {
+    "id": 82,
+    "text": "和歌山県のなちかつうらちょうにある、ぶつぶつ川って、長さたった13.5メートルで、法律で指定された川としては日本一短いんだって。走ったら一瞬じゃん。",
+    "category": "japan",
+    "source": "https://www.pref.wakayama.lg.jp/prefg/080900/d00210005.html"
+  },
+  {
+    "id": 83,
+    "text": "ちなみにさ、三重県の津駅って、漢字でもひらがなでもたった1文字。日本で一番短い名前の駅らしいよ。駅名、省エネすぎ。",
+    "category": "japan",
+    "source": "https://trafficnews.jp/post/61159/"
+  },
+  {
+    "id": 84,
+    "text": "北海道って、日本の国土のおよそ22パーセントもあるの。つまり日本の5分の1以上が北海道。デカすぎ問題。",
+    "category": "japan",
+    "source": "https://www.pref.hokkaido.lg.jp/ss/tkk/databook/260631.html"
+  },
+  {
+    "id": 85,
+    "text": "富士山の山頂あたりって、静岡県と山梨県の県境が決まってない部分があって、地図でも県境の線が途切れてるんだよね。そこ決めないんだ。",
+    "category": "japan",
+    "source": "https://tabi-mag.jp/travel-themap03/"
+  },
+  {
+    "id": 86,
+    "text": "日本一短い国道って、神戸市の国道174号なの。長さはたった187.1メートル。歩いてもすぐ終わる国道、ウケる。",
+    "category": "japan",
+    "source": "https://trafficnews.jp/post/65999/"
+  },
+  {
+    "id": 87,
+    "text": "青森県のたっぴざきには、車が通れない362段の階段になってる国道があるんだって。国道339号の一部。階段なのに国道って、意味わかんない。",
+    "category": "japan",
+    "source": "https://jafmate.jp/essay/road_trivia_20240603.html"
+  },
+  {
+    "id": 88,
+    "text": "日本の電気が東は50ヘルツ、西は60ヘルツなのって、明治時代に東京はドイツ製、大阪はアメリカ製の発電機を買ったからなの。そこから今もバラバラ。",
+    "category": "japan",
+    "source": "https://www2.panasonic.biz/jp/basics/electric/electricity/frequency/"
+  },
+  {
+    "id": 89,
+    "text": "2023年に国土地理院が日本の島を数え直したら、それまでの6852島の倍以上、1万4125島になったらしいよ。新しく見つけたわけじゃないのに倍って、ウケる。",
+    "category": "japan",
+    "source": "https://www.gsi.go.jp/kihonjohochousa/pressrelease20230228.html"
+  },
+  {
+    "id": 90,
+    "text": "長野県って8つの県と接してて、となり合う都道府県の数が日本で一番多いんだよね。ご近所付き合い、大変そう。",
+    "category": "japan",
+    "source": "https://www.pref.nagano.lg.jp/koho/kids/menu02/ookisa.html"
+  },
+  {
+    "id": 91,
+    "text": "知ってても一生使わないやつね。1円玉って、重さがちょうど1グラム、直径がちょうど2センチメートルなの。地味にきっちりしてる。",
+    "category": "japan",
+    "source": "https://www.mof.go.jp/policy/currency/coin/general_coin/list.htm"
+  },
+  {
+    "id": 92,
+    "text": "ハッピーバースデートゥーユーのメロディーって、もともとは幼稚園で歌うおはようの歌として、1893年に発表されたんだって。朝の歌だったの？",
+    "category": "other",
+    "source": "https://www.smithsonianmag.com/history/the-forgotten-sisters-behind-happy-birthday-to-you-180983885/"
+  },
+  {
+    "id": 93,
+    "text": "売り物として一番古いジグソーパズルって、1760年代のイギリスで、地理の勉強用に地図を国境で切り分けたものらしいよ。遊びじゃなくて教材だったの。",
+    "category": "other",
+    "source": "https://collections.vam.ac.uk/item/O1404258/dissected-puzzle-spilsbury-john/"
+  },
+  {
+    "id": 94,
+    "text": "オリンピックの金メダルって、中身はほとんど銀で、表面に6グラム以上のきんをめっきしてるだけなの。夢、ちょっと壊れた。",
+    "category": "other",
+    "source": "https://www.kitco.com/news/article/2024-07-26/paris-olympics-gold-medals-contain-only-six-grams-gold"
+  },
+  {
+    "id": 95,
+    "text": "えー聞いて。鉛筆の芯って、鉛はまったく入ってないんだって。黒鉛と粘土を混ぜて焼き固めたものなの。名前、詐欺じゃん。",
+    "category": "other",
+    "source": "https://www.mcgill.ca/oss/article/did-you-know/pencils-never-contained-lead"
+  },
+  {
+    "id": 96,
+    "text": "電機メーカーのシャープって社名、創業者が発明して売り出したシャープペンシルの名前から来てるんだよ。家電の会社なのに文房具由来なの。",
+    "category": "other",
+    "source": "https://gendai.media/articles/-/32382"
+  },
+  {
+    "id": 97,
+    "text": "ブリヂストンって社名、創業者の名字の石橋を英語にして、前後をひっくり返したものなの。語呂をよくするためらしいよ。",
+    "category": "other",
+    "source": "https://bridgestone.co.jp/ir/library/integrated_report/pdf/2024/ir2024_8-11.pdf"
+  },
+  {
+    "id": 98,
+    "text": "マラソンの42.195キロメートルって中途半端な距離、1908年のロンドンオリンピックのコースの長さがもとなんだって。きりよくしてほしかった。",
+    "category": "other",
+    "source": "https://www.history.com/articles/why-is-a-marathon-26-2-miles"
+  },
+  {
+    "id": 99,
+    "text": "レゴ社って、おもちゃ用の小さいタイヤを年に3億個以上作ってて、数だけなら世界一のタイヤメーカーなの。ちっちゃいけど世界一。",
+    "category": "other",
+    "source": "https://www.guinnessworldrecords.com/world-records/100909-largest-tyre-manufacture-per-annum"
+  },
+  {
+    "id": 100,
+    "text": "ルービックキューブって、1974年にハンガリーの建築の先生が、立体の動きを教えるための道具として考えたらしいよ。授業の道具だったんだ。",
+    "category": "other",
+    "source": "https://www.guinnessworldrecords.com/world-records/463090-first-rubiks-cube"
+  }
+]

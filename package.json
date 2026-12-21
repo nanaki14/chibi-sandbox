@@ -1,0 +1,36 @@
+{
+  "name": "chibi-sandbox",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsrs -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsrs -b --noEmit",
+    "lint": "TSRS_FAST=1 oxlint --type-aware --type-check",
+    "check": "pnpm typecheck && pnpm lint",
+    "check:trivia": "node scripts/check-trivia.ts"
+  },
+  "dependencies": {
+    "@stylexjs/stylex": "^0.19.2",
+    "chibi-runtime": "^0.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@stylexjs/unplugin": "^0.19.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.98.0",
+    "tsrs": "^7.1.0",
+    "typescript": "^7.1.2",
+    "unplugin": "^2.3.11",
+    "vite": "^8.4.4"
+  }
+}
