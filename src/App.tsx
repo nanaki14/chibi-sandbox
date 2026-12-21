@@ -1,6 +1,8 @@
 import * as stylex from "@stylexjs/stylex";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Collection } from "./components/Collection.tsx";
 import { VerticalText } from "./components/VerticalText.tsx";
+import { useCollection } from "./data/collection.ts";
 import { CATEGORY_LABELS, TRIVIA, createDeck, type Trivia } from "./data/trivia.ts";
 import { useSpeaker } from "./speech/useSpeaker.ts";
 import { NARRATOR_VOICE } from "./speech/voice.ts";
@@ -16,7 +18,9 @@ export function App() {
   const deck = useMemo(() => createDeck(TRIVIA), []);
   const [mode, setMode] = useState<Mode>("manual");
   const [current, setCurrent] = useState<Trivia | null>(null);
-  const [heard, setHeard] = useState(0);
+  const collection = useCollection();
+  const addToCollection = collection.add;
+  const [collectionOpen, setCollectionOpen] = useState(false);
   const [revealed, setRevealed] = useState(GREETING.length);
   const modeRef = useRef<Mode>(mode);
   const autoTimer = useRef<number | undefined>(undefined);
@@ -44,17 +48,21 @@ export function App() {
   }, []);
 
   const playNextRef = useRef<() => Promise<void>>(async () => {});
-  // Counts playNext calls, so a call that a newer one replaced leaves the screen to it.
+  // Counts play calls, so a call that a newer one replaced leaves the screen to it.
   const playCount = useRef(0);
-  const playNext = useCallback(async () => {
+  /** Speaks `trivia`, or the deck's next one; in auto mode the deck carries on afterwards. */
+  const play = useCallback(async (chosen?: Trivia) => {
     window.clearTimeout(autoTimer.current);
     const call = ++playCount.current;
-    const trivia = deck.next();
+    const trivia = chosen ?? deck.next();
     setCurrent(trivia);
-    setHeard((n) => n + 1);
     setRevealed(0);
     const finished = await speak(trivia.text, NARRATOR_VOICE, {
-      onStart: (seconds) => reveal(trivia.text.length, seconds),
+      onStart: (seconds) => {
+        // Heard once it starts playing: it goes into the collection then.
+        addToCollection(trivia.id);
+        reveal(trivia.text.length, seconds);
+      },
     });
     if (call !== playCount.current) return;
     // Stopped, interrupted or refused: no more typing, the whole text stays up.
@@ -62,7 +70,8 @@ export function App() {
     if (finished && modeRef.current === "auto") {
       autoTimer.current = window.setTimeout(() => void playNextRef.current(), AUTO_GAP_MS);
     }
-  }, [deck, reveal, showAll, speak]);
+  }, [addToCollection, deck, reveal, showAll, speak]);
+  const playNext = useCallback(() => play(), [play]);
   useEffect(() => {
     playNextRef.current = playNext;
   }, [playNext]);
@@ -171,9 +180,9 @@ export function App() {
           止める
         </button>
         <div {...stylex.props(styles.meta)}>
-          <span>
-            {heard}件目 / 全{TRIVIA.length}件
-          </span>
+          <button type="button" {...stylex.props(styles.collection)} onClick={() => setCollectionOpen(true)}>
+            コレクション {collection.heard.size}/{TRIVIA.length}
+          </button>
           <a
             href={current?.source}
             target="_blank"
@@ -185,6 +194,16 @@ export function App() {
         </div>
       </footer>
       {error && <p {...stylex.props(styles.error)}>{error}</p>}
+      <Collection
+        open={collectionOpen}
+        items={TRIVIA}
+        heard={collection.heard}
+        onClose={() => setCollectionOpen(false)}
+        onPlay={(trivia) => {
+          setCollectionOpen(false);
+          void play(trivia);
+        }}
+      />
     </main>
   );
 }
@@ -423,15 +442,31 @@ const styles = stylex.create({
   },
   meta: {
     display: "flex",
+    alignItems: "center",
     justifyContent: "center",
     gap: 10,
-    width: { default: 150, [MOBILE]: "100%" },
+    width: { default: 210, [MOBILE]: "100%" },
     fontSize: { default: 13, [MOBILE]: 12 },
     fontWeight: 700,
     fontVariantNumeric: "tabular-nums",
   },
   invisible: {
     visibility: "hidden",
+  },
+  collection: {
+    minHeight: 32,
+    paddingInline: 12,
+    borderRadius: 999,
+    borderWidth: 2,
+    borderStyle: "solid",
+    borderColor: INK,
+    backgroundColor: "#fff",
+    color: INK,
+    fontSize: "inherit",
+    fontWeight: 700,
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: "nowrap",
+    cursor: "pointer",
   },
   source: {
     color: INK,
