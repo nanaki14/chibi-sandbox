@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { VerticalText } from "./components/VerticalText.tsx";
 import { CATEGORY_LABELS, TRIVIA, createDeck, type Trivia } from "./data/trivia.ts";
 import { useSpeaker } from "./speech/useSpeaker.ts";
@@ -24,54 +24,6 @@ export function App() {
 
   const text = current?.text ?? GREETING;
   const speaking = status === "speaking";
-
-  // The bubble's width follows the number of vertical columns. Browsers size a vertical-rl box inside a
-  // horizontal one differently (Safari leaves it too narrow and the columns spill out to the left), so the
-  // columns are measured after layout and the width set from them. Hidden characters are laid out too, so
-  // one measurement per text covers the whole reveal.
-  //
-  // It is measured again whenever the page's layout changes: the character image or a font may finish
-  // loading after the first measurement, and a measurement taken before that stays too narrow.
-  const textRef = useRef<HTMLParagraphElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  //
-  // The width comes from where the characters are, not from the box's own size or scrollWidth, which Safari
-  // reports differently: the columns run leftward from the right edge whatever the box's width, so the
-  // distance between the outermost characters gives the column count, and the width is that many line pitches.
-  useLayoutEffect(() => {
-    const fit = () => {
-      const element = textRef.current;
-      if (!element || text.length === 0) return;
-      const range = document.createRange();
-      range.selectNodeContents(element);
-      const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
-      if (rects.length === 0) return;
-      const style = getComputedStyle(element);
-      const pitch = Number.parseFloat(style.lineHeight);
-      const glyph = Number.parseFloat(style.fontSize);
-      if (!(pitch > 0 && glyph > 0)) return;
-      const extent = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
-      const columns = Math.max(1, Math.round((extent - glyph) / pitch) + 1);
-      const width = `${Math.ceil(columns * pitch)}px`;
-      if (element.style.width !== width) element.style.width = width;
-    };
-    fit();
-    // Anything that can move the characters: the text box's height (it follows the viewport), the
-    // character image, fonts, the window, and a page restored from the back-forward cache.
-    const observer = new ResizeObserver(fit);
-    if (textRef.current) observer.observe(textRef.current);
-    if (stageRef.current) observer.observe(stageRef.current);
-    void document.fonts.ready.then(fit);
-    const frame = requestAnimationFrame(fit);
-    window.addEventListener("resize", fit);
-    window.addEventListener("pageshow", fit);
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", fit);
-      window.removeEventListener("pageshow", fit);
-    };
-  }, [text]);
 
   const reveal = useCallback((length: number, seconds: number) => {
     if (revealFrame.current !== undefined) cancelAnimationFrame(revealFrame.current);
@@ -164,7 +116,7 @@ export function App() {
   return (
     <main {...stylex.props(styles.page)}>
       <div {...stylex.props(styles.stage)}>
-        <div ref={stageRef} {...stylex.props(styles.figure)}>
+        <div {...stylex.props(styles.figure)}>
           <img
             src="/character/standing.webp"
             // The image's own size, so its box has the right shape before it loads.
@@ -176,7 +128,7 @@ export function App() {
           <div {...stylex.props(styles.bubbleWrap)}>
             <div {...stylex.props(styles.bubble)} aria-live="polite">
               {current && <span {...stylex.props(styles.tag)}>{CATEGORY_LABELS[current.category]}</span>}
-              <p ref={textRef} {...stylex.props(styles.bubbleText)} aria-label={text}>
+              <p {...stylex.props(styles.bubbleText)} aria-label={text}>
                 <VerticalText text={text} revealed={revealed} />
               </p>
             </div>
@@ -249,6 +201,7 @@ const pop = stylex.keyframes({
 });
 
 const MOBILE = "@media (max-width: 720px)";
+const SHORT = "@media (max-height: 520px)";
 const INK = "#2b2024";
 const ACCENT = "#f2b33d";
 
@@ -314,12 +267,14 @@ const styles = stylex.create({
     margin: 0,
     writingMode: "vertical-rl",
     textOrientation: "mixed",
-    // Fixed height; the width follows the text. The bubble is anchored to the character on its right,
-    // so a wider bubble grows to the left and nothing else moves.
-    // Taller on phones so a short screen does not need many columns, which would cover the character.
-    // With a floor, so a very short screen (a phone on its side) does not turn the text into many short columns.
-    height: { default: "clamp(160px, 40dvh, 300px)", [MOBILE]: "clamp(170px, 50dvh, 300px)" },
-    fontSize: { default: 18, [MOBILE]: 15 },
+    // A fixed box, sized in em so it scales with the font: nothing is measured, so no browser can leave it
+    // too small. The text always starts at the top right. 16em holds 15 characters a column (with the
+    // letter spacing), and 7 columns hold the longest trivia (scripts/check-trivia.ts keeps them under 90
+    // characters, 6 columns) with one to spare for line-breaking rules.
+    height: "16em",
+    width: "calc(7 * 1.7em)",
+    // Phones get a smaller font, and short screens (a phone on its side) a smaller one still.
+    fontSize: { default: 18, [MOBILE]: 15, [SHORT]: 12 },
     fontWeight: 700,
     lineHeight: 1.7,
     letterSpacing: "0.06em",

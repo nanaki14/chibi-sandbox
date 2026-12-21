@@ -21,7 +21,8 @@ function preferPlaybackSession() {
 export function useSpeaker() {
   const worker = useRef<Worker | null>(null);
   const audioContext = useRef<AudioContext | null>(null);
-  const pending = useRef(new Map<number, (audio: Float32Array, sampleRate: number) => void>());
+  /** Waiting speak() calls by request id; null when the worker could not synthesize the text. */
+  const pending = useRef(new Map<number, (result: { audio: Float32Array; sampleRate: number } | null) => void>());
   const current = useRef<{ source: AudioBufferSourceNode | null; cancel: () => void } | null>(null);
   const nextId = useRef(0);
   const [status, setStatus] = useState<SpeakerStatus>("loading");
@@ -45,10 +46,17 @@ export function useSpeaker() {
           setStatus("ready");
           break;
         case "audio":
-          pending.current.get(message.id)?.(message.audio, message.sampleRate);
+          pending.current.get(message.id)?.({ audio: message.audio, sampleRate: message.sampleRate });
           pending.current.delete(message.id);
           break;
         case "error":
+          // A failed sentence ends only its own speak(); a failed load leaves nothing to speak with.
+          if (message.id !== undefined) {
+            console.error(message.message);
+            pending.current.get(message.id)?.(null);
+            pending.current.delete(message.id);
+            break;
+          }
           setError(message.message);
           setStatus("error");
           break;
@@ -67,21 +75,27 @@ export function useSpeaker() {
   /**
    * A running AudioContext, or null when the browser will not start one right now.
    *
-   * iOS interrupts a page's AudioContext when another app plays sound. Coming back, the old context stays
-   * "interrupted" (or "suspended") and often never resumes, so any context that is not running is replaced.
-   * Called from a tap, the new one starts; called from a timer (auto mode), it may stay suspended, and then
-   * the caller has to wait for the next tap.
+   * On a tap, a new context is made every time, and a silent sample played on it at once: iOS can leave an
+   * old context reporting "running" yet silent after another app took the sound, and starts a context
+   * for sure only inside the tap. Without a tap (auto mode's timer) the context is kept while it runs;
+   * one that stopped cannot be restarted then, and the caller waits for the next tap.
    */
   const runningContext = useCallback(async (): Promise<AudioContext | null> => {
+    // Browsers without userActivation keep a running context, as before.
+    const tapped = navigator.userActivation?.isActive ?? false;
     let ctx = audioContext.current;
-    if (!ctx || ctx.state !== "running") {
+    if (!ctx || tapped || ctx.state !== "running") {
       void ctx?.close().catch(() => {});
       preferPlaybackSession();
       ctx = new AudioContext();
       audioContext.current = ctx;
+      const silence = ctx.createBufferSource();
+      silence.buffer = ctx.createBuffer(1, 1, ctx.sampleRate);
+      silence.connect(ctx.destination);
+      silence.start();
     }
-    // resume() can stay pending forever on an interrupted session; give it a moment, then report.
-    await Promise.race([ctx.resume().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 800))]);
+    // resume() can stay pending forever on an interrupted session; give it a while, then report.
+    await Promise.race([ctx.resume().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 3000))]);
     return ctx.state === "running" ? ctx : null;
   }, []);
 
@@ -122,11 +136,12 @@ export function useSpeaker() {
       if (cancelled) return finish(false);
 
       const id = nextId.current++;
-      const { audio, sampleRate } = await new Promise<{ audio: Float32Array; sampleRate: number }>((resolve) => {
-        pending.current.set(id, (a, rate) => resolve({ audio: a, sampleRate: rate }));
+      const result = await new Promise<{ audio: Float32Array; sampleRate: number } | null>((resolve) => {
+        pending.current.set(id, resolve);
         w.postMessage({ type: "speak", id, text, settings } satisfies WorkerRequest);
       });
-      if (cancelled) return finish(false);
+      if (cancelled || !result || ctx.state !== "running") return finish(false);
+      const { audio, sampleRate } = result;
 
       const buffer = ctx.createBuffer(1, audio.length, sampleRate);
       buffer.copyToChannel(new Float32Array(audio), 0);

@@ -18,6 +18,8 @@ for (const t of trivia) {
   if (!CATEGORIES.has(t.category)) problems.push(`#${t.id}: unknown category ${t.category}`);
   if (!/^https?:\/\//.test(t.source)) problems.push(`#${t.id}: source is not a URL`);
   if (/[A-Za-z%℃（）()「」〜~…]/.test(t.text)) problems.push(`#${t.id}: contains latin letters, symbols or brackets: ${t.text}`);
+  // The bubble is a fixed box of 7 columns of 15 characters (src/App.tsx); 90 keeps one column spare.
+  if (t.text.length > 90) problems.push(`#${t.id}: ${t.text.length} characters; the bubble holds 90`);
   if (/(です|ます)[。！？]/.test(t.text)) problems.push(`#${t.id}: polite form; use the gal tone: ${t.text}`);
 }
 
