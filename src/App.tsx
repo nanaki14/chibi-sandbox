@@ -12,7 +12,7 @@ const GREETING = "ねえ、ヒマ？人生の役に立たない雑学、聞い�
 const AUTO_GAP_MS = 1800;
 
 export function App() {
-  const { status, progress, error, speak, stop } = useSpeaker();
+  const { status, progress, error, needsTap, speak, stop } = useSpeaker();
   const deck = useMemo(() => createDeck(TRIVIA), []);
   const [mode, setMode] = useState<Mode>("manual");
   const [current, setCurrent] = useState<Trivia | null>(null);
@@ -29,7 +29,11 @@ export function App() {
   // horizontal one differently (Safari leaves it too narrow and the columns spill out to the left), so the
   // columns are measured after layout and the width set from them. Hidden characters are laid out too, so
   // one measurement per text covers the whole reveal.
+  //
+  // It is measured again whenever the page's layout changes: the character image or a font may finish
+  // loading after the first measurement, and a measurement taken before that stays too narrow.
   const textRef = useRef<HTMLParagraphElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const fit = () => {
       const element = textRef.current;
@@ -39,8 +43,14 @@ export function App() {
       if (element.scrollWidth > element.clientWidth + 1) element.style.width = `${element.scrollWidth}px`;
     };
     fit();
+    const observer = new ResizeObserver(fit);
+    if (stageRef.current) observer.observe(stageRef.current);
+    void document.fonts.ready.then(fit);
     window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", fit);
+    };
   }, [text]);
 
   const reveal = useCallback((length: number, seconds: number) => {
@@ -89,6 +99,18 @@ export function App() {
     [],
   );
 
+  // Leaving the page (another app, another tab) stops the speech and the auto loop. iOS would cut the audio
+  // anyway; stopping here keeps the screen in step, and a tap on 次 starts again on return.
+  useEffect(() => {
+    const onVisibility = () => {
+      if (document.visibilityState !== "hidden") return;
+      window.clearTimeout(autoTimer.current);
+      stop();
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, [stop]);
+
   const stopAll = () => {
     window.clearTimeout(autoTimer.current);
     stop();
@@ -98,18 +120,23 @@ export function App() {
   const loading = status === "loading";
   const buttonLabel = loading
     ? `声の準備中 ${Math.round(progress * 100)}%`
-    : current === null
-      ? "聞く"
-      : mode === "auto"
-        ? "次へスキップ"
-        : "次の雑学";
+    : needsTap
+      ? "タップで再開"
+      : current === null
+        ? "聞く"
+        : mode === "auto"
+          ? "次へスキップ"
+          : "次の雑学";
 
   return (
     <main {...stylex.props(styles.page)}>
       <div {...stylex.props(styles.stage)}>
-        <div {...stylex.props(styles.figure)}>
+        <div ref={stageRef} {...stylex.props(styles.figure)}>
           <img
             src="/character/standing.webp"
+            // The image's own size, so its box has the right shape before it loads.
+            width={1024}
+            height={1536}
             alt="金髪ウルフカットのお姉さん"
             {...stylex.props(styles.character, speaking && styles.characterTalking)}
           />
@@ -225,6 +252,8 @@ const styles = stylex.create({
   },
   bubbleWrap: {
     position: "absolute",
+    // As wide as the bubble needs, not squeezed by the space beside the character.
+    width: "max-content",
     top: { default: "4%", [MOBILE]: "max(12px, env(safe-area-inset-top))" },
     right: { default: "76%", [MOBILE]: "auto" },
     left: { default: "auto", [MOBILE]: 12 },
@@ -255,7 +284,8 @@ const styles = stylex.create({
     // Fixed height; the width follows the text. The bubble is anchored to the character on its right,
     // so a wider bubble grows to the left and nothing else moves.
     // Taller on phones so a short screen does not need many columns, which would cover the character.
-    height: { default: "min(40dvh, 300px)", [MOBILE]: "min(50dvh, 300px)" },
+    // With a floor, so a very short screen (a phone on its side) does not turn the text into many short columns.
+    height: { default: "clamp(160px, 40dvh, 300px)", [MOBILE]: "clamp(170px, 50dvh, 300px)" },
     fontSize: { default: 18, [MOBILE]: 15 },
     fontWeight: 700,
     lineHeight: 1.7,

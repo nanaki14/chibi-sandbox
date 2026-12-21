@@ -28,6 +28,8 @@ export function useSpeaker() {
   const [progress, setProgress] = useState(0);
   const [voices, setVoices] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
+  /** True when the browser would not start audio without a tap, as after another app took the sound on iOS. */
+  const [needsTap, setNeedsTap] = useState(false);
 
   useEffect(() => {
     const w = new Worker(new URL("./tts.worker.ts", import.meta.url), { type: "module" });
@@ -63,8 +65,29 @@ export function useSpeaker() {
   }, []);
 
   /**
-   * Speaks `text` and resolves when playback ends: true when it finished, false when stop() or another speak()
-   * cut it short. Call it from a user gesture the first time, for autoplay policies.
+   * A running AudioContext, or null when the browser will not start one right now.
+   *
+   * iOS interrupts a page's AudioContext when another app plays sound. Coming back, the old context stays
+   * "interrupted" (or "suspended") and often never resumes, so any context that is not running is replaced.
+   * Called from a tap, the new one starts; called from a timer (auto mode), it may stay suspended, and then
+   * the caller has to wait for the next tap.
+   */
+  const runningContext = useCallback(async (): Promise<AudioContext | null> => {
+    let ctx = audioContext.current;
+    if (!ctx || ctx.state !== "running") {
+      void ctx?.close().catch(() => {});
+      preferPlaybackSession();
+      ctx = new AudioContext();
+      audioContext.current = ctx;
+    }
+    // resume() can stay pending forever on an interrupted session; give it a moment, then report.
+    await Promise.race([ctx.resume().catch(() => {}), new Promise((resolve) => setTimeout(resolve, 800))]);
+    return ctx.state === "running" ? ctx : null;
+  }, []);
+
+  /**
+   * Speaks `text` and resolves when playback ends: true when it finished, false when it did not: stop() or
+   * another speak() cut it short, the audio was interrupted, or the browser would not start audio without a tap.
    */
   const speak = useCallback(
     async (text: string, settings: VoiceSettings, handlers: SpeakHandlers = {}): Promise<boolean> => {
@@ -80,21 +103,30 @@ export function useSpeaker() {
         },
       };
       current.current = playing;
+      const finish = (finished: boolean) => {
+        // Only the latest call owns the status; a call that another speak() replaced leaves it alone.
+        if (current.current === playing || current.current === null) {
+          if (current.current === playing) current.current = null;
+          setStatus("ready");
+        }
+        return finished && !cancelled;
+      };
 
-      if (!audioContext.current) {
-        preferPlaybackSession();
-        audioContext.current = new AudioContext();
-      }
-      const ctx = audioContext.current;
-      await ctx.resume();
       setStatus("speaking");
+      const ctx = await runningContext();
+      if (!ctx) {
+        setNeedsTap(true);
+        return finish(false);
+      }
+      setNeedsTap(false);
+      if (cancelled) return finish(false);
 
       const id = nextId.current++;
       const { audio, sampleRate } = await new Promise<{ audio: Float32Array; sampleRate: number }>((resolve) => {
         pending.current.set(id, (a, rate) => resolve({ audio: a, sampleRate: rate }));
         w.postMessage({ type: "speak", id, text, settings } satisfies WorkerRequest);
       });
-      if (cancelled) return false;
+      if (cancelled) return finish(false);
 
       const buffer = ctx.createBuffer(1, audio.length, sampleRate);
       buffer.copyToChannel(new Float32Array(audio), 0);
@@ -102,19 +134,26 @@ export function useSpeaker() {
       source.buffer = buffer;
       source.connect(ctx.destination);
       playing.source = source;
-      await new Promise<void>((resolve) => {
-        source.addEventListener("ended", () => resolve());
+      const completed = await new Promise<boolean>((resolve) => {
+        // A context that stops running mid-clip (another app took the audio) never fires "ended".
+        const onState = () => {
+          if (ctx.state !== "running") {
+            source.stop();
+            resolve(false);
+          }
+        };
+        ctx.addEventListener("statechange", onState);
+        source.addEventListener("ended", () => {
+          ctx.removeEventListener("statechange", onState);
+          resolve(ctx.state === "running");
+        });
         source.start();
         handlers.onStart?.(buffer.duration);
       });
-      if (current.current === playing) {
-        current.current = null;
-        setStatus("ready");
-      }
-      return !cancelled;
+      return finish(completed);
     },
-    [stop],
+    [runningContext, stop],
   );
 
-  return { status, progress, voices, error, speak, stop };
+  return { status, progress, voices, error, needsTap, speak, stop };
 }
