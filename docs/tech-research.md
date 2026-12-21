@@ -78,3 +78,9 @@
 - iPhone のマナーモードでは Web Audio が無音になる。最初の再生時に `navigator.audioSession.type = "playback"`（Safari 17 以降）を設定して回避している。
 - LAN の http（非セキュアコンテキスト）で開くと Cache Storage が使えない。その場合 chibi-runtime はキャッシュなしで動き、毎回モデルを取得する。
 - `/#tune`: 声の調整画面。`NARRATOR_VOICE` を決めるのに使った。
+
+## デプロイ（2026-12-21）
+
+- `cf` CLI（`cloudflare.config.ts`）で、静的アセットだけの Worker `kasu-zatsugaku` として personal プロファイルのアカウントに公開した: https://kasu-zatsugaku.nanaki-works.workers.dev
+- noindex は2か所で指定している: `index.html` の `<meta name="robots">` と、`public/_headers` の `X-Robots-Tag`。
+- **Hugging Face は Referer が `*.workers.dev` のリクエストに 404 を返す**。このため CORS エラーになり、モデルを取得できなかった（`pages.dev` や他のドメインは通る）。`_headers` の `Referrer-Policy: no-referrer` と `<meta name="referrer">` で Referer を送らないようにして解決した。Web Worker の fetch は、worker スクリプトのレスポンスヘッダーのポリシーに従う。独自ドメインに移すときも、この設定は残しておいて問題ない。

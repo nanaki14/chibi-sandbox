@@ -1,0 +1,8 @@
+# Served by Cloudflare (Workers static assets / Pages).
+/*
+  # Keep the whole site out of search results. robots.txt is left open on purpose:
+  # a crawler blocked by it never sees this noindex.
+  X-Robots-Tag: noindex, nofollow
+  # Hugging Face answers 404 to requests whose Referer is on *.workers.dev, which breaks the model
+  # download. The page and its Web Worker (which takes this policy from its script's response) send none.
+  Referrer-Policy: no-referrer

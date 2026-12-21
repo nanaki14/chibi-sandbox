@@ -23,6 +23,9 @@ pnpm dev          # http://localhost:5177 など
 | `pnpm typecheck` | tsrs（TypeScript 7 の Rust 移植）で型チェック |
 | `pnpm lint` | oxlint（type-aware） |
 | `pnpm check:trivia` | 雑学データの検証と、全件の読み（音素）の出力 |
+| `pnpm run deploy` | ビルドして Cloudflare（personal プロファイル）に静的アセットの Worker としてデプロイ。`pnpm deploy` は pnpm 自体のコマンドと被るので `run` を付ける |
+
+公開先: https://kasu-zatsugaku.nanaki-works.workers.dev （noindex）
 
 ## 構成
 

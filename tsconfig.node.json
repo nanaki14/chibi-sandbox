@@ -15,5 +15,5 @@
     "noUnusedParameters": true,
     "skipLibCheck": true
   },
-  "include": ["vite.config.ts", "scripts"]
+  "include": ["vite.config.ts", "cloudflare.config.ts", "scripts"]
 }
