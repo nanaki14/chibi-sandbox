@@ -34,22 +34,42 @@ export function App() {
   // loading after the first measurement, and a measurement taken before that stays too narrow.
   const textRef = useRef<HTMLParagraphElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  //
+  // The width comes from where the characters are, not from the box's own size or scrollWidth, which Safari
+  // reports differently: the columns run leftward from the right edge whatever the box's width, so the
+  // distance between the outermost characters gives the column count, and the width is that many line pitches.
   useLayoutEffect(() => {
     const fit = () => {
       const element = textRef.current;
-      // Nothing to measure before the text is laid out.
       if (!element || text.length === 0) return;
-      element.style.width = "";
-      if (element.scrollWidth > element.clientWidth + 1) element.style.width = `${element.scrollWidth}px`;
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      const rects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
+      if (rects.length === 0) return;
+      const style = getComputedStyle(element);
+      const pitch = Number.parseFloat(style.lineHeight);
+      const glyph = Number.parseFloat(style.fontSize);
+      if (!(pitch > 0 && glyph > 0)) return;
+      const extent = Math.max(...rects.map((r) => r.right)) - Math.min(...rects.map((r) => r.left));
+      const columns = Math.max(1, Math.round((extent - glyph) / pitch) + 1);
+      const width = `${Math.ceil(columns * pitch)}px`;
+      if (element.style.width !== width) element.style.width = width;
     };
     fit();
+    // Anything that can move the characters: the text box's height (it follows the viewport), the
+    // character image, fonts, the window, and a page restored from the back-forward cache.
     const observer = new ResizeObserver(fit);
+    if (textRef.current) observer.observe(textRef.current);
     if (stageRef.current) observer.observe(stageRef.current);
     void document.fonts.ready.then(fit);
+    const frame = requestAnimationFrame(fit);
     window.addEventListener("resize", fit);
+    window.addEventListener("pageshow", fit);
     return () => {
       observer.disconnect();
+      cancelAnimationFrame(frame);
       window.removeEventListener("resize", fit);
+      window.removeEventListener("pageshow", fit);
     };
   }, [text]);
 
@@ -64,9 +84,19 @@ export function App() {
     revealFrame.current = requestAnimationFrame(tick);
   }, []);
 
+  /** Ends the typewriter at once and shows the whole text: for a stop, not for the next trivia. */
+  const showAll = useCallback((length: number) => {
+    if (revealFrame.current !== undefined) cancelAnimationFrame(revealFrame.current);
+    revealFrame.current = undefined;
+    setRevealed(length);
+  }, []);
+
   const playNextRef = useRef<() => Promise<void>>(async () => {});
+  // Counts playNext calls, so a call that a newer one replaced leaves the screen to it.
+  const playCount = useRef(0);
   const playNext = useCallback(async () => {
     window.clearTimeout(autoTimer.current);
+    const call = ++playCount.current;
     const trivia = deck.next();
     setCurrent(trivia);
     setHeard((n) => n + 1);
@@ -74,10 +104,13 @@ export function App() {
     const finished = await speak(trivia.text, NARRATOR_VOICE, {
       onStart: (seconds) => reveal(trivia.text.length, seconds),
     });
+    if (call !== playCount.current) return;
+    // Stopped, interrupted or refused: no more typing, the whole text stays up.
+    if (!finished) showAll(trivia.text.length);
     if (finished && modeRef.current === "auto") {
       autoTimer.current = window.setTimeout(() => void playNextRef.current(), AUTO_GAP_MS);
     }
-  }, [deck, reveal, speak]);
+  }, [deck, reveal, showAll, speak]);
   useEffect(() => {
     playNextRef.current = playNext;
   }, [playNext]);
@@ -114,7 +147,7 @@ export function App() {
   const stopAll = () => {
     window.clearTimeout(autoTimer.current);
     stop();
-    setRevealed(text.length);
+    showAll(text.length);
   };
 
   const loading = status === "loading";
